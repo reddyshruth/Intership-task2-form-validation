@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Form Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #d4fc79, #96e6a1);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .contact-form {
+      max-width: 500px;
+      margin: 50px auto;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideIn 0.6s ease-out forwards;
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .contact-form h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-top: 0;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      background: rgba(255,255,255,0.8);
+      color: #333;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      outline: none;
+      border-color: #28a745;
+      box-shadow: 0 0 0 3px rgba(40,167,69,0.15);
+    }
+
+    .input-group label {
+      position: absolute;
+      top: 14px;
+      left: 12px;
+      font-size: 1rem;
+      color: #666;
+      transition: 0.2s;
+      pointer-events: none;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label,
+    .input-group textarea:focus + label,
+    .input-group textarea:not(:placeholder-shown) + label {
+      top: -8px;
+      left: 10px;
+      font-size: 0.8rem;
+      color: #28a745;
+    }
+
+    input[type="submit"] {
+      background: #28a745;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      padding: 14px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    input[type="submit"]:hover {
+      background: #218838;
+      transform: scale(1.03);
+    }
+
+    input[type="submit"]::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 0;
+      top: 50%;
+      left: 50%;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s;
+    }
+
+    input[type="submit"]:active::after {
+      width: 200%;
+      height: 200%;
+    }
+
+    .helper {
+      font-size: 0.9rem;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .row { grid-template-columns: 1fr; }
+    }
+
+    .success, .error {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    .success { background: #e7f7ed; color: #1f7a3a; animation: fadeIn 0.5s ease-in-out; }
+    .error { background: #fdecea; color: #b00020; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .char-counter {
+      font-size: 0.85rem;
+      text-align: right;
+      color: #666;
+      margin-top: -10px;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      height: 5px;
+      background: #28a745;
+      width: 0;
+      transition: width 0.3s;
+      border-radius: 3px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <form class="contact-form" action="#" method="post" onsubmit="return handleSubmit(event)">
+    <h2>Contact Me</h2>
+
+    <div id="formMsg" class="success" role="status" aria-live="polite"></div>
+    <div id="formErr" class="error" role="alert" aria-live="assertive"></div>
+
+    <div class="row">
+      <div class="input-group">
+        <input id="name" name="name" type="text" placeholder=" " required />
+        <label for="name">Name</label>
+      </div>
+      <div class="input-group">
+        <input id="email" name="email" type="email" placeholder=" " required />
+        <label for="email">Email</label>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <input id="subject" name="subject" type="text" placeholder=" " required />
+      <label for="subject">Subject</label>
+    </div>
+
+    <div class="input-group">
+      <textarea id="message" name="message" rows="6" maxlength="500" placeholder=" " required></textarea>
+      <label for="message">Message</label>
+    </div>
+    <div id="charCount" class="char-counter">0/500 characters</div>
+
+    <p class="helper">I'll respond to your message as soon as possible.</p>
+
+    <input type="submit" value="Send Message" />
+  </form>
+
+  <script>
+    const message = document.getElementById('message');
+    const charCount = document.getElementById('charCount');
+    const progressBar = document.getElementById('progressBar');
+    const fields = document.querySelectorAll('#name, #email, #subject, #message');
+
+    message.addEventListener('input', () => {
+      charCount.textContent = `${message.value.length}/500 characters`;
+      localStorage.setItem('draftMessage', message.value);
+    });
+
+    fields.forEach(field => {
+      field.addEventListener('input', updateProgress);
+    });
+
+    function updateProgress() {
+      const filled = Array.from(fields).filter(f => f.value.trim()).length;
+      const percent = (filled / fields.length) * 100;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    window.addEventListener('load', () => {
+      const draft = localStorage.getItem('draftMessage');
+      if (draft) message.value = draft;
+      charCount.textContent = `${message.value.length}/500 characters`;
+      updateProgress();
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const msg = document.getElementById('formMsg');
+      const err = document.getElementById('formErr');
+      msg.style.display = 'none';
+      err.style.display = 'none';
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const messageVal = message.value.trim();
+
+      if (!name || !email || !subject || !messageVal) {
+        err.textContent = 'Please fill out all fields.';
+        err.style.display = 'block';
+        return false;
+      }
+
+      msg.textContent = 'Thanks! Your message has been “sent” (demo).';
+      msg.style.display = 'block';
+      e.target.reset();
+      charCount.textContent = '0/500 characters';
+      progressBar.style.width = '0';
+      localStorage.removeItem('draftMessage');
+      return false;
+    }
+  </script>
+</body>
+</html>

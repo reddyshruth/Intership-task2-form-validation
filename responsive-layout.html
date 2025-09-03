@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexPlanet - Digital Solutions</title>
+
+  <style>
+    /* -------------------- RESET -------------------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* -------------------- NAVBAR -------------------- */
+    nav {
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 600;
+      position: relative;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #ffd700; }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -5px;
+      width: 0; height: 2px;
+      background: #ffd700;
+      transition: width 0.3s;
+    }
+    nav a:hover::after { width: 100%; }
+
+    @media (max-width: 768px) {
+      nav { flex-direction: column; align-items: center; }
+    }
+
+    /* -------------------- HERO -------------------- */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d') no-repeat center center/cover;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      animation: fadeInDown 1.2s ease;
+    }
+    .hero p {
+      margin-top: 10px;
+      font-size: 1.3rem;
+      animation: fadeInUp 1.2s ease;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #007bff;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ffd700;
+      color: #000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transform: translateY(-3px);
+    }
+
+    @keyframes fadeInDown { from {opacity:0; transform: translateY(-50px);} to {opacity:1; transform: translateY(0);} }
+    @keyframes fadeInUp { from {opacity:0; transform: translateY(50px);} to {opacity:1; transform: translateY(0);} }
+
+    /* -------------------- SECTIONS -------------------- */
+    section {
+      padding: 70px 40px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: fadeInUpSection 1s forwards;
+    }
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: #007bff;
+    }
+    section p {
+      max-width: 850px;
+      margin: 0 auto 30px;
+    }
+
+    /* -------------------- SECTION BACKGROUNDS -------------------- */
+    #about { background-color: #f0f8ff; animation-delay: 0.2s; }
+    #services { background-color: #ffffff; animation-delay: 0.4s; }
+    #why-us { background-color: #e3f2fd; animation-delay: 0.6s; }
+    #testimonials { background-color: #f9f9f9; animation-delay: 0.8s; }
+    #contact { background-color: #ffffff; animation-delay: 1s; }
+
+    @keyframes fadeInUpSection {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* -------------------- ABOUT -------------------- */
+    .about-card {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      max-width: 1000px;
+      margin: auto;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .about-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .subheading {
+      font-size: 1.4rem;
+      margin-top: 25px;
+      color: #007bff;
+    }
+    .values {
+      list-style: none;
+      margin-top: 15px;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .values li { margin: 8px 0; font-weight: 600; color: #007bff; }
+
+    /* -------------------- SERVICES -------------------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .service {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .service:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #007bff, #00c6ff);
+      color: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* -------------------- WHY CHOOSE US -------------------- */
+    #why-us ul { list-style: none; padding: 0; }
+    #why-us li { margin: 10px 0; font-size: 1.1rem; }
+
+    /* -------------------- TESTIMONIALS -------------------- */
+    .testimonials {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      scroll-snap-type: x mandatory;
+      padding: 20px;
+      scroll-behavior: smooth;
+    }
+    .testimonials::-webkit-scrollbar { display: none; }
+    .testimonial {
+      flex: 0 0 300px;
+      background: #f0f8ff;
+      padding: 20px;
+      border-radius: 12px;
+      scroll-snap-align: start;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .testimonial:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* -------------------- CONTACT -------------------- */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .contact-info a { color: #007bff; text-decoration: none; }
+
+    /* -------------------- FOOTER -------------------- */
+    footer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+      color: white;
+      padding: 20px 40px;
+      margin-top: 30px;
+    }
+    footer p { margin: 0; }
+    .socials a {
+      margin: 0 10px;
+      color: white;
+      font-size: 1.4rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .socials a:hover { color: #ffd700; }
+
+    /* -------------------- RESPONSIVE -------------------- */
+    @media (max-width: 900px) {
+      section { padding: 50px 20px; }
+      .hero h1 { font-size: 2.3rem; }
+      .about-card { padding: 20px; }
+    }
+    @media (max-width: 600px) {
+      footer { grid-template-columns: 1fr; text-align: center; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#why-us">Why Us</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Welcome to ApexPlanet</h1>
+      <p>Innovating Digital Solutions for a Smarter Tomorrow</p>
+      <a href="#services" class="btn">Explore Services</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-card">
+      <h2>About Us</h2>
+      <p>
+        At <strong>ApexPlanet</strong>, we are committed to delivering cutting-edge digital solutions that empower businesses to grow. 
+        With a passionate team of developers, designers, and innovators, we specialize in creating modern applications,
+        responsive websites, and cloud solutions. By combining innovation, quality, and customer focus, we ensure every project drives lasting success.
+      </p>
+      <h3 class="subheading">Our Vision</h3>
+      <p>To be a global leader in digital transformation by delivering innovative and sustainable technology solutions.</p>
+      <h3 class="subheading">Our Mission</h3>
+      <p>To empower businesses with reliable, modern, and scalable digital solutions that drive measurable growth.</p>
+      <h3 class="subheading">Core Values</h3>
+      <ul class="values">
+        <li>🚀 Innovation</li>
+        <li>✅ Quality</li>
+        <li>🤝 Trust</li>
+        <li>🎯 Customer Focus</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <p>We provide a wide range of services designed to help your business thrive in the digital era.</p>
+    <div class="services-grid">
+      <div class="service">🌐 Web Development</div>
+      <div class="service">📱 Mobile App Development</div>
+      <div class="service">🎨 UI/UX Design</div>
+      <div class="service">☁️ Cloud & Hosting</div>
+      <div class="service">🔒 Cybersecurity</div>
+      <div class="service">📊 Data Analytics</div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why-us">
+    <h2>Why Choose ApexPlanet?</h2>
+    <ul>
+      <li>✅ Experienced & Passionate Team</li>
+      <li>🚀 Innovation-Driven Solutions</li>
+      <li>💼 Tailored Business Strategies</li>
+      <li>🤝 Long-Term Client Relationships</li>
+    </ul>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <h2>What Our Clients Say</h2>
+    <div class="testimonials">
+      <div class="testimonial">“ApexPlanet transformed our digital presence — highly recommend!”</div>
+      <div class="testimonial">“Professional, innovative, and reliable team. They exceeded expectations.”</div>
+      <div class="testimonial">“The mobile app they built boosted our sales significantly.”</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>We’d love to hear from you! Get in touch with our team at ApexPlanet:</p>
+    <div class="contact-info">
+      <p>📍 Hyderabad, India</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉️ <a href="mailto:info@apexplanet.com">info@apexplanet.com</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 ApexPlanet | All Rights Reserved</p>
+    <div class="socials">
+      <a href="#">🌐</a>
+      <a href="#">🐦</a>
+      <a href="#">📘</a>
+      <a href="#">📸</a>
+    </div>
+  </footer>
+
+</body>
+</html>

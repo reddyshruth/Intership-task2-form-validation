@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexPlanet Task Manager</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #00aaff, #0077ff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      width: 480px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h2 { margin: 0; color: #0077ff; }
+    p { margin: 5px 0 15px; color: #555; }
+    input, select, button {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      margin: 5px;
+    }
+    button {
+      background: #0077ff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #005ecc; }
+    ul { list-style: none; padding: 0; margin-top: 15px; }
+    li {
+      background: #f7f7f7;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      border-left: 5px solid #0077ff;
+    }
+    .completed {
+      text-decoration: line-through;
+      color: gray;
+      background: #e0e0e0;
+      border-left-color: gray;
+    }
+    .priority {
+      padding: 3px 8px;
+      font-size: 12px;
+      border-radius: 5px;
+      margin-left: 5px;
+      color: white;
+    }
+    .high { background: #e74c3c; }
+    .low { background: #2ecc71; }
+    .progress { background: #f1c40f; color: #000; }
+    .deadline { font-size: 12px; color: #444; margin-top: 3px; }
+    .task-actions { margin-top: 5px; }
+    .task-actions button {
+      background: #ff4d4d;
+      padding: 5px 8px;
+      font-size: 12px;
+      margin-right: 5px;
+    }
+    .task-actions button.complete { background: #2ecc71; }
+
+    /* Progress Bar */
+    .progress-container {
+      margin-top: 15px;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 18px;
+      width: 0%;
+      background: #0077ff;
+      color: #fff;
+      font-size: 12px;
+      text-align: center;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>ApexPlanet Task Manager</h2>
+    <p>Manage your team tasks efficiently</p>
+    
+    <input type="text" id="taskInput" placeholder="Enter task...">
+    <input type="date" id="taskDate">
+    <input type="time" id="taskTime">
+    <select id="priority">
+      <option value="high">High Priority</option>
+      <option value="low">Low Priority</option>
+      <option value="progress">In Progress</option>
+    </select>
+    <button onclick="addTask()">Add</button>
+
+    <!-- Progress Counter -->
+    <div id="progressText">Completed 0/0</div>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskDate = document.getElementById("taskDate");
+    const taskTime = document.getElementById("taskTime");
+    const priority = document.getElementById("priority");
+    const taskList = document.getElementById("taskList");
+    const progressBar = document.getElementById("progressBar");
+    const progressText = document.getElementById("progressText");
+
+    // Load tasks from localStorage
+    window.onload = () => {
+      const saved = JSON.parse(localStorage.getItem("tasks")) || [];
+      saved.forEach(t => renderTask(t.text, t.date, t.time, t.priority, t.completed));
+      updateProgress();
+    };
+
+    function addTask() {
+      if (taskInput.value.trim() === "" || taskDate.value === "" || taskTime.value === "") {
+        alert("Please enter all fields (task, date, time).");
+        return;
+      }
+      renderTask(taskInput.value, taskDate.value, taskTime.value, priority.value, false);
+      saveTasks();
+      updateProgress();
+
+      taskInput.value = "";
+      taskDate.value = "";
+      taskTime.value = "";
+    }
+
+    function renderTask(text, date, time, priorityValue, completed) {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <strong>${text}</strong>
+        <span class="priority ${priorityValue}">[${priority.options[priorityValue === "high" ? 0 : priorityValue === "low" ? 1 : 2].text}]</span>
+        <div class="deadline">Deadline: ${date} at ${time}</div>
+        <div class="task-actions">
+          <button class="complete" onclick="completeTask(this)">Complete</button>
+          <button onclick="removeTask(this)">Delete</button>
+        </div>
+      `;
+      if (completed) li.classList.add("completed");
+      taskList.appendChild(li);
+    }
+
+    function completeTask(btn) {
+      const li = btn.parentElement.parentElement;
+      li.classList.toggle("completed");
+      saveTasks();
+      updateProgress();
+    }
+
+    function removeTask(btn) {
+      btn.parentElement.parentElement.remove();
+      saveTasks();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = taskList.children.length;
+      const completed = document.querySelectorAll(".completed").length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      progressText.textContent = `Completed ${completed}/${total}`;
+      progressBar.style.width = percent + "%";
+      progressBar.textContent = percent + "%";
+    }
+
+    function saveTasks() {
+      const tasks = [];
+      document.querySelectorAll("#taskList li").forEach(li => {
+        tasks.push({
+          text: li.querySelector("strong").textContent,
+          date: li.querySelector(".deadline").textContent.split(" ")[1],
+          time: li.querySelector(".deadline").textContent.split(" ")[3],
+          priority: li.querySelector(".priority").classList[1],
+          completed: li.classList.contains("completed")
+        });
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+  </script>
+</body>
+</html>
